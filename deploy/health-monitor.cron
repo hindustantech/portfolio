@@ -1,0 +1,9 @@
+# Health Monitor Cron - Runs every minute
+# Add to crontab: crontab -e
+# Or use systemd timer (see health-monitor.timer)
+
+* * * * * /usr/bin/node /opt/portfolio/scripts/health-monitor.js >> /var/log/portfolio-health.log 2>&1
+
+# Environment variables (set in /etc/environment or crontab):
+# HEALTH_URL=http://localhost:3000/api/health
+# ALERT_WEBHOOK=https://discord.com/api/webhooks/... (optional)

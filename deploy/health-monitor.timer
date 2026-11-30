@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Portfolio Health Monitor every minute
+Requires=health-monitor.service
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+Unit=health-monitor.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

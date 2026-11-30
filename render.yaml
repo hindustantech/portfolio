@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: portfolio-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: PORT
+        value: 3000
+
+  # Optional: Separate cron job service for health monitoring
+  - type: cron
+    name: portfolio-health-monitor
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run health:cron
+    schedule: "*/1 * * * *"  # Every minute
+    envVars:
+      - key: HEALTH_URL
+        value: https://portfolio-backend.onrender.com/api/health
+      - key: ALERT_WEBHOOK
+        sync: false  # Optional: Discord/Slack webhook

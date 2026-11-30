@@ -1,0 +1,66 @@
+{
+  "name": "portfolio-rupesh",
+  "version": "1.0.0",
+  "description": "Rupesh Kushwaha's interactive terminal portfolio - run `npx portfolio-rupesh` or install globally",
+  "type": "module",
+  "main": "lib/portfolio.js",
+  "bin": {
+    "rupesh": "./bin/rupesh.js",
+    "portfolio-rupesh": "./bin/rupesh.js"
+  },
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "cli": "node bin/rupesh.js",
+    "cli:dev": "node --watch bin/rupesh.js",
+    "cli:test": "node --test bin/rupesh.js",
+    "seed": "node seed.js",
+    "health": "node scripts/health-monitor.js",
+    "health:cron": "node scripts/health-monitor.js --internal",
+    "prepack": "node scripts/prepare-data.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "portfolio",
+    "terminal",
+    "cli",
+    "developer",
+    "mern",
+    "backend",
+    "javascript",
+    "nodejs"
+  ],
+  "author": "Rupesh Kushwaha <kumaruupees507@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hindustantech/terminal-portfolio"
+  },
+  "bugs": {
+    "url": "https://github.com/hindustantech/terminal-portfolio/issues"
+  },
+  "homepage": "https://github.com/hindustantech/terminal-portfolio#readme",
+  "files": [
+    "bin/",
+    "lib/",
+    "data/"
+  ],
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "boxen": "^7.1.1",
+    "chalk": "^5.3.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "inquirer": "^9.2.12",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.2"
+  }
+}

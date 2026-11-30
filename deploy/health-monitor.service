@@ -1,0 +1,13 @@
+[Unit]
+Description=Portfolio Health Monitor
+After=network.target
+
+[Service]
+Type=oneshot
+User=www-data
+WorkingDirectory=/opt/portfolio
+Environment=HEALTH_URL=http://localhost:3000/api/health
+# Environment=ALERT_WEBHOOK=https://discord.com/api/webhooks/...
+ExecStart=/usr/bin/node scripts/health-monitor.js
+StandardOutput=journal
+StandardError=journal

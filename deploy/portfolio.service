@@ -1,0 +1,21 @@
+[Unit]
+Description=Portfolio Backend Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/portfolio
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=MONGO_URI=mongodb://localhost:27017/portfolio
+Environment=JWT_SECRET=your-secret-here
+Environment=API_KEY=your-api-key-here
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
