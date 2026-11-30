@@ -8,12 +8,14 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import routes from './routes/index.js';
 import { MONGO_URI, PORT } from './config.js';
-
+import { startHealthMonitor } from './cron/health.js';
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, 'public');
 
 app.use(express.json());
+
+startHealthMonitor();
 app.use(
   helmet({
     // helmet's default CSP can block inline scripts/styles in a portfolio page
