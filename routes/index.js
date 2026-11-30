@@ -1,5 +1,5 @@
 import express from 'express';
-import { register, login, logout } from '../controllers/auth.js';
+import { register, login, logout, me } from '../controllers/auth.js';
 import { getProfile, getContact } from '../controllers/profile.js';
 import { getJobs, createJob, deleteJob } from '../controllers/jobs.js';
 import { sendMessage } from '../controllers/message.js';
@@ -28,6 +28,7 @@ router.get('/health', async (req, res) => {
 router.post('/auth/register', register);
 router.post('/auth/login', login);
 router.post('/auth/logout', logout);
+router.get('/auth/me', auth, me);
 
 // Profile routes
 router.get('/profile', getProfile);

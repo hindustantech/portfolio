@@ -23,7 +23,8 @@ export const register = async (req, res) => {
     token_type: 'Bearer',
     access_token: token,
     expires_in: 900,
-    isNew: !visitor.createdAt || visitor.createdAt.getTime() === Date.now()
+    isNew: !visitor.createdAt || visitor.createdAt.getTime() === Date.now(),
+    user: { name: visitor.name, phone: visitor.phone }
   });
 };
 
@@ -47,8 +48,15 @@ export const login = async (req, res) => {
     token_type: 'Bearer', 
     access_token: token, 
     expires_in: 900,
-    isNew: !visitor.createdAt || visitor.createdAt.getTime() === Date.now()
+    isNew: !visitor.createdAt || visitor.createdAt.getTime() === Date.now(),
+    user: { name: visitor.name, phone: visitor.phone }
   });
+};
+
+export const me = async (req, res) => {
+  // req.user is set by auth middleware
+  const { name, phone } = req.user;
+  res.json({ name, phone });
 };
 
 export const logout = async (req, res) => {
