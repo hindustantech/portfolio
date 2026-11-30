@@ -22,7 +22,7 @@ function getProfileUrl(apiBase) {
 
 async function main() {
   const args = process.argv.slice(2);
-  const useApi = args.includes('--api') || args.includes('-a');
+  const useApi = !args.includes('--local') && !args.includes('-l');
   const apiBaseArg = args.find(a => a.startsWith('--api=') || a.startsWith('-a='));
   const apiBase = apiBaseArg ? apiBaseArg.split('=')[1] : DEFAULT_API_BASE;
   const profileUrl = getProfileUrl(apiBase);
