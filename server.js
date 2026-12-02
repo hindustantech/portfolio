@@ -38,11 +38,11 @@ app.use(
 // API routes
 app.use('/api', routes);
 
-// Static files
-app.use(express.static(publicDir));
+// Static files (assets only — no implicit index.html at "/")
+app.use(express.static(publicDir, { index: false }));
 
 app.get('/', (req, res) => {
-  res.status(200).send('Mfest API Server is running');
+  res.status(200).type('text/plain').send('Mfest API Server is running');
 });
 
 
