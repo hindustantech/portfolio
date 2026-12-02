@@ -25,24 +25,30 @@ portfolio-rupesh
 | `projects` | Show projects |
 | `education` | Show education |
 | `workshops` | Show workshops & talks |
-| `contact` | Show contact information |
+| `contact` | Show contact information (auth required) |
 | `interests` | Show interests |
 | `help` | Show available commands |
 | `exit` / `quit` | Exit portfolio |
 
-## API Mode (connects to deployed backend)
+## Auth Commands (JWT, connects to API)
+
+| Command | Description |
+|---------|-------------|
+| `ssh <name> <phone>` | Login/register (JWT auth) |
+| `whoami` | Show current user |
+| `session` | Show session status |
+| `contact` | Show contact info (auth required) |
+| `resume` | Auto-download & open resume PDF (auth required) |
+| `msg "message"` | Send message (auth required) |
+| `uptime` | Show server uptime |
+
+All data is fetched from the deployed API at `https://portfolio-8e0i.onrender.com/api`. No local/offline mode.
+
+## Override API URL (optional)
 
 ```bash
-npx portfolio-rupesh --api=https://portfolio-8e0i.onrender.com/api
+npx portfolio-rupesh --api=https://your-api.example.com/api
 ```
-
-API mode enables:
-- `ssh <name> <phone>` — Login/register (JWT auth)
-- `whoami` — Show current user
-- `contact` — Show contact info (auth required)
-- `resume` — Auto-download & open resume PDF (auth required)
-- `msg "message"` — Send message (auth required)
-- `uptime` — Show server uptime
 
 ## Development
 
@@ -50,14 +56,14 @@ API mode enables:
 # Install dependencies
 npm install
 
-# Run locally
+# Run backend server locally
 npm start
 
 # Run with auto-reload
 npm run dev
 
-# Run tests
-npm test
+# Run CLI locally
+npm run cli
 ```
 
 ## Project Structure
@@ -65,58 +71,15 @@ npm test
 ```
 portfolio-rupesh/
 ├── bin/
-│   └── rupesh.js          # CLI entry point
+│   └── rupesh.js          # CLI entry point (API-only)
 ├── lib/
 │   ├── portfolio.js       # Portfolio rendering & interaction logic
-│   └── data-loader.js     # Profile data loading (file + embedded fallback)
-├── data/
-│   └── profile.json       # Profile data (editable)
+│   └── data-loader.js     # Throws error (local data removed)
 ├── scripts/
-│   └── prepare-data.js    # Pre-publish data validation
+│   └── prepare-data.js    # Pre-publish validation (API mode)
 ├── package.json
 └── README.md
 ```
-
-## Customizing Your Profile
-
-Edit `data/profile.json` to customize the portfolio content. The structure:
-
-```json
-{
-  "name": "Your Name",
-  "role": "Your Role",
-  "location": "City, Country",
-  "about": "Short bio...",
-  "skills": [
-    { "category": "Languages", "items": ["JavaScript", "TypeScript"] }
-  ],
-  "experience": [
-    {
-      "title": "Job Title",
-      "company": "Company Name",
-      "period": "Jan 2024 – Present",
-      "points": ["Achievement 1", "Achievement 2"]
-    }
-  ],
-  "projects": [
-    { "name": "Project Name", "stack": "Tech Stack", "desc": "Description" }
-  ],
-  "education": [
-    { "degree": "Degree", "school": "School", "period": "Year" }
-  ],
-  "workshops": [
-    { "title": "Workshop Title", "place": "Venue", "period": "Date", "desc": "Details" }
-  ],
-  "interests": ["Interest 1", "Interest 2"],
-  "contact": {
-    "email": "you@example.com",
-    "phone": "+1 234 567 8900",
-    "github": "github.com/yourusername"
-  }
-}
-```
-
-The embedded fallback in `lib/data-loader.js` is used if `data/profile.json` is missing (e.g., when installed globally via npm).
 
 ## Publishing to npm
 
@@ -127,11 +90,9 @@ npm version patch  # or minor / major
 # 2. Pre-publish validation (runs automatically via prepack)
 npm run prepack
 
-# 3. Publish
+# 3. Publish (requires automation token or 2FA OTP)
 npm publish --access public
 ```
-
-The `prepack` script validates `data/profile.json` and ensures it's included in the package.
 
 ## Requirements
 

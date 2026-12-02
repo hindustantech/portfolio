@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import { runPortfolio } from '../lib/portfolio.js';
-import { loadProfile } from '../lib/data-loader.js';
 
 const DEFAULT_API_BASE = 'https://portfolio-8e0i.onrender.com/api';
 
@@ -22,20 +21,13 @@ function getProfileUrl(apiBase) {
 
 async function main() {
   const args = process.argv.slice(2);
-  const useApi = !args.includes('--local') && !args.includes('-l');
   const apiBaseArg = args.find(a => a.startsWith('--api=') || a.startsWith('-a='));
   const apiBase = apiBaseArg ? apiBaseArg.split('=')[1] : DEFAULT_API_BASE;
   const profileUrl = getProfileUrl(apiBase);
 
   try {
-    let profile;
-    if (useApi) {
-      console.log(`Fetching profile from ${profileUrl}...`);
-      profile = await fetchProfileFromApi(profileUrl);
-    } else {
-      profile = await loadProfile();
-    }
-    await runPortfolio(profile, { apiBase, useApi });
+    const profile = await fetchProfileFromApi(profileUrl);
+    await runPortfolio(profile, { apiBase, useApi: true });
   } catch (error) {
     console.error('Error:', error.message);
     process.exit(1);

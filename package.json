@@ -1,6 +1,6 @@
 {
   "name": "portfolio-rupesh",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "description": "Rupesh Kushwaha's interactive terminal portfolio - run `npx portfolio-rupesh` or install globally",
   "type": "module",
   "main": "lib/portfolio.js",
@@ -44,8 +44,7 @@
   "homepage": "https://github.com/hindustantech/terminal-portfolio#readme",
   "files": [
     "bin/",
-    "lib/",
-    "data/"
+    "lib/"
   ],
   "dependencies": {
     "axios": "^1.21.1",

@@ -31,10 +31,10 @@ app.use('/api', routes);
 // Static files
 app.use(express.static(publicDir));
 
-// SPA catch-all (non-API routes only)
-app.get(/^\/(?!api).*/, (req, res) => {
-  res.sendFile(path.join(publicDir, 'index.html'));
+app.get('/', (req, res) => {
+  res.status(200).send('Mfest API Server is running');
 });
+
 
 // Error handler
 app.use((err, req, res, next) => {
