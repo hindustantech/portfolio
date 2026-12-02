@@ -7,11 +7,14 @@ import rateLimit from 'express-rate-limit';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import routes from './routes/index.js';
-import { MONGO_URI, PORT } from './config.js';
+import { MONGO_URI, PORT, TRUST_PROXY } from './config.js';
 import { startHealthMonitor } from './cron/health.js';
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, 'public');
+
+// Must be set before any middleware that reads req.ip (e.g. rate limiting).
+app.set('trust proxy', TRUST_PROXY);
 
 app.use(express.json());
 
@@ -23,7 +26,14 @@ app.use(
   })
 );
 app.use(cors({ origin: true, credentials: true }));
-app.use(rateLimit({ windowMs: 60_000, max: 60 }));
+app.use(
+  rateLimit({
+    windowMs: 60_000,
+    max: 60,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+  })
+);
 
 // API routes
 app.use('/api', routes);
